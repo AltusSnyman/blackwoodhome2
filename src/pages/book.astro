@@ -1,0 +1,768 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WaveDivider from '../components/WaveDivider.astro';
+import '../styles/global.css';
+---
+
+<Layout title="Book Consultation" description="Book a free, no-obligation consultation with Blackwood Homes. 45 minutes, meet the owner, discuss your Auckland building project.">
+  <Navbar />
+
+  <!-- ===== HERO ===== -->
+  <section class="book-hero">
+    <div class="book-hero-bg">
+      <img src="/images/tiny home.jpg" alt="Book a consultation" />
+    </div>
+    <div class="book-hero-overlay"></div>
+    <div class="book-hero-content container">
+      <span class="section-label reveal">Free Consultation</span>
+      <h1 class="reveal reveal-delay-1">Book your <em class="text-italic text-gradient">free</em> consultation</h1>
+      <p class="reveal reveal-delay-2">Take the first step towards your dream project. No obligation, no pressure, just an honest conversation.</p>
+    </div>
+  </section>
+
+  <WaveDivider color="#f6f1eb" />
+
+  <!-- ===== WHAT TO EXPECT ===== -->
+  <section class="section expect-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">What to Expect</span>
+        <h2 class="reveal">Your consultation, <em class="text-italic text-gradient">simplified</em></h2>
+      </div>
+
+      <div class="expect-grid">
+        <div class="expect-card reveal">
+          <div class="expect-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-terracotta)" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>45 Minutes</h3>
+          <p>A thorough discussion of your project, site, and goals. Enough time to cover everything without rushing.</p>
+        </div>
+
+        <div class="expect-card reveal reveal-delay-1">
+          <div class="expect-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-terracotta)" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>No Obligation</h3>
+          <p>Zero pressure, zero commitment. It's simply an opportunity to explore what's possible and get honest advice.</p>
+        </div>
+
+        <div class="expect-card reveal reveal-delay-2">
+          <div class="expect-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-terracotta)" stroke-width="1.5">
+              <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <path d="M20 8v6m3-3h-6"/>
+            </svg>
+          </div>
+          <h3>Meet the Owner</h3>
+          <p>You'll meet directly with the person who will oversee your build. No salespeople, no middlemen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MULTI-STEP FORM ===== -->
+  <section class="section form-section" style="background:rgba(61,90,69,0.03);">
+    <div class="container">
+      <div class="booking-form-container">
+        <!-- Progress Indicator -->
+        <div class="progress-bar">
+          <div class="progress-step active" data-step="1">
+            <div class="progress-dot">1</div>
+            <span>Project Type</span>
+          </div>
+          <div class="progress-line">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="progress-dot">2</div>
+            <span>Details</span>
+          </div>
+          <div class="progress-line">
+            <div class="progress-fill"></div>
+          </div>
+          <div class="progress-step" data-step="3">
+            <div class="progress-dot">3</div>
+            <span>Contact</span>
+          </div>
+          <div class="progress-line">
+            <div class="progress-fill"></div>
+          </div>
+          <div class="progress-step" data-step="4">
+            <div class="progress-dot">4</div>
+            <span>Confirm</span>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <!-- Step 1: Project Type -->
+          <div class="form-step active" data-step="1">
+            <h3>What type of project are you planning?</h3>
+            <p style="margin-bottom:var(--space-lg); color:var(--text-muted);">Select the option that best describes your project.</p>
+
+            <div class="type-grid">
+              <label class="type-card">
+                <input type="radio" name="projectType" value="new-build" />
+                <div class="type-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <h4>New Build</h4>
+                  <p>Build a new home from the ground up</p>
+                </div>
+              </label>
+
+              <label class="type-card">
+                <input type="radio" name="projectType" value="renovation" />
+                <div class="type-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg>
+                  <h4>Renovation</h4>
+                  <p>Transform or extend your existing home</p>
+                </div>
+              </label>
+
+              <label class="type-card">
+                <input type="radio" name="projectType" value="deck" />
+                <div class="type-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+                  <h4>Deck / Outdoor</h4>
+                  <p>Decks, pergolas, and outdoor living</p>
+                </div>
+              </label>
+
+              <label class="type-card">
+                <input type="radio" name="projectType" value="scaffolding" />
+                <div class="type-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V4a1 1 0 011-1h14a1 1 0 011 1v17"/><path d="M4 10h16"/><path d="M4 15h16"/></svg>
+                  <h4>Scaffolding</h4>
+                  <p>Scaffolding hire and erection</p>
+                </div>
+              </label>
+
+              <label class="type-card">
+                <input type="radio" name="projectType" value="excavation" />
+                <div class="type-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 22h20"/><path d="M6 18V7l-3 3"/><path d="M18 18V7l3 3"/><path d="M6 10h12"/><path d="M6 14h12"/></svg>
+                  <h4>Excavation</h4>
+                  <p>Site prep and earthworks</p>
+                </div>
+              </label>
+
+              <label class="type-card">
+                <input type="radio" name="projectType" value="other" />
+                <div class="type-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+                  <h4>Not Sure</h4>
+                  <p>I'd like to discuss my options</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Details -->
+          <div class="form-step" data-step="2">
+            <h3>Tell us more about your project</h3>
+            <p style="margin-bottom:var(--space-lg); color:var(--text-muted);">These details help us prepare for a productive consultation.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="suburb">Suburb / Location</label>
+              <input type="text" id="suburb" name="suburb" class="form-input" placeholder="e.g. Grey Lynn, Kumeu, North Shore" />
+            </div>
+
+            <div class="form-row-book">
+              <div class="form-group">
+                <label class="form-label" for="timeline">Ideal Timeline</label>
+                <select id="timeline" name="timeline" class="form-select">
+                  <option value="">When would you like to start?</option>
+                  <option value="asap">As soon as possible</option>
+                  <option value="1-3">1-3 months</option>
+                  <option value="3-6">3-6 months</option>
+                  <option value="6-12">6-12 months</option>
+                  <option value="12+">12+ months / Just planning</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="book-budget">Budget Range</label>
+                <select id="book-budget" name="budget" class="form-select">
+                  <option value="">Select budget range...</option>
+                  <option value="under-50k">Under $50,000</option>
+                  <option value="50-100k">$50,000 - $100,000</option>
+                  <option value="100-250k">$100,000 - $250,000</option>
+                  <option value="250-500k">$250,000 - $500,000</option>
+                  <option value="500k+">$500,000+</option>
+                  <option value="unsure">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="project-notes">Additional Notes (optional)</label>
+              <textarea id="project-notes" name="notes" class="form-textarea" placeholder="Anything else you'd like us to know about your project..." rows="4"></textarea>
+            </div>
+          </div>
+
+          <!-- Step 3: Contact Info -->
+          <div class="form-step" data-step="3">
+            <h3>Your contact information</h3>
+            <p style="margin-bottom:var(--space-lg); color:var(--text-muted);">So we can get in touch to confirm your consultation time.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="book-name">Full Name *</label>
+              <input type="text" id="book-name" name="name" class="form-input" placeholder="e.g. John Smith" required />
+            </div>
+
+            <div class="form-row-book">
+              <div class="form-group">
+                <label class="form-label" for="book-email">Email Address *</label>
+                <input type="email" id="book-email" name="email" class="form-input" placeholder="john@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="book-phone">Phone Number *</label>
+                <input type="tel" id="book-phone" name="phone" class="form-input" placeholder="021 234 567" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="preferred-contact">Preferred Contact Method</label>
+              <select id="preferred-contact" name="contact-method" class="form-select">
+                <option value="phone">Phone call</option>
+                <option value="email">Email</option>
+                <option value="text">Text / SMS</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 4: Confirmation -->
+          <div class="form-step" data-step="4">
+            <div class="confirm-content">
+              <div class="confirm-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3>Review &amp; Submit</h3>
+              <p style="color:var(--text-muted); margin-bottom:var(--space-lg);">Please review your details below, then hit submit to book your free consultation.</p>
+
+              <div class="summary-card" id="summaryCard">
+                <div class="summary-row">
+                  <span class="summary-label">Project Type</span>
+                  <span class="summary-value" id="sumType">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Location</span>
+                  <span class="summary-value" id="sumLocation">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Timeline</span>
+                  <span class="summary-value" id="sumTimeline">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Budget</span>
+                  <span class="summary-value" id="sumBudget">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Name</span>
+                  <span class="summary-value" id="sumName">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Email</span>
+                  <span class="summary-value" id="sumEmail">-</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Phone</span>
+                  <span class="summary-value" id="sumPhone">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="form-nav">
+            <button type="button" class="btn btn-ghost" id="prevStep" style="display:none;">Back</button>
+            <button type="button" class="btn btn-primary btn-arrow" id="nextStep">Next Step</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBooking" style="display:none; width:100%; justify-content:center;">Book My Free Consultation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST ===== -->
+  <section class="section trust-section">
+    <div class="container">
+      <div class="trust-bottom-grid">
+        <div class="trust-testimonial reveal">
+          <div style="font-family:var(--font-heading); font-size:4rem; line-height:0.6; color:var(--accent-terracotta); opacity:0.25; margin-bottom:0.5rem;">&ldquo;</div>
+          <blockquote style="font-size:1.1rem; font-style:italic; color:var(--text-dark); line-height:1.8; margin-bottom:var(--space-md);">
+            The consultation alone gave us so much clarity. No hard sell, just genuine expertise and practical advice. We knew immediately we'd found the right builder.
+          </blockquote>
+          <strong>Sophie &amp; Chris N.</strong>
+          <span style="display:block; font-size:0.85rem; color:var(--accent-terracotta);">New Build &mdash; Hobsonville</span>
+        </div>
+
+        <div class="trust-badges reveal reveal-delay-1">
+          <div class="trust-badge-item">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div>
+              <strong>LBP Licensed</strong>
+              <span>Fully certified builder</span>
+            </div>
+          </div>
+          <div class="trust-badge-item">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+            <div>
+              <strong>10-Year Guarantee</strong>
+              <span>Structural assurance</span>
+            </div>
+          </div>
+          <div class="trust-badge-item">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+            <div>
+              <strong>Owner-Operated</strong>
+              <span>Direct accountability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .book-hero {
+    position: relative;
+    min-height: 35vh;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-xl);
+    overflow: hidden;
+  }
+
+  .book-hero-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .book-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .book-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(246,241,235,0.4) 0%, rgba(246,241,235,0.95) 100%);
+  }
+
+  .book-hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: var(--nav-height);
+  }
+
+  .book-hero-content h1 {
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ===== WHAT TO EXPECT ===== */
+  .expect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .expect-card {
+    background: var(--white);
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .expect-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .expect-icon {
+    margin-bottom: var(--space-sm);
+  }
+
+  .expect-card h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .expect-card p {
+    font-size: 0.9rem;
+  }
+
+  /* ===== BOOKING FORM ===== */
+  .booking-form-container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-xl);
+    gap: 0;
+  }
+
+  .progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .progress-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(61,90,69,0.1);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .progress-step.active .progress-dot,
+  .progress-step.completed .progress-dot {
+    background: var(--gradient-cta);
+    color: white;
+    box-shadow: 0 4px 15px rgba(196,93,62,0.3);
+  }
+
+  .progress-step.completed .progress-dot {
+    background: var(--accent-green);
+  }
+
+  .progress-step span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .progress-step.active span {
+    color: var(--accent-terracotta);
+  }
+
+  .progress-line {
+    flex: 1;
+    height: 2px;
+    background: rgba(61,90,69,0.1);
+    margin: 0 0.5rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: var(--accent-green);
+    transition: width 0.4s ease;
+  }
+
+  /* Form Steps */
+  .form-step {
+    display: none;
+  }
+
+  .form-step.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-step h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Project Type Cards */
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .type-card {
+    cursor: pointer;
+  }
+
+  .type-card input {
+    display: none;
+  }
+
+  .type-content {
+    padding: var(--space-md);
+    border: 2px solid rgba(61,90,69,0.12);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: all 0.3s ease;
+    color: var(--text-muted);
+  }
+
+  .type-content h4 {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  .type-content p {
+    font-size: 0.8rem;
+  }
+
+  .type-card input:checked + .type-content {
+    border-color: var(--accent-terracotta);
+    background: rgba(196,93,62,0.04);
+    color: var(--accent-terracotta);
+  }
+
+  .type-card:hover .type-content {
+    border-color: rgba(61,90,69,0.3);
+    transform: translateY(-2px);
+  }
+
+  .form-row-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  /* Form Navigation */
+  .form-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-lg);
+    gap: var(--space-sm);
+  }
+
+  /* Summary Card */
+  .confirm-content {
+    text-align: center;
+  }
+
+  .confirm-icon {
+    margin-bottom: var(--space-sm);
+  }
+
+  .summary-card {
+    text-align: left;
+    background: rgba(61,90,69,0.04);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(61,90,69,0.08);
+  }
+
+  .summary-row:last-child {
+    border-bottom: none;
+  }
+
+  .summary-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .summary-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  /* ===== TRUST BOTTOM ===== */
+  .trust-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .trust-badges {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .trust-badge-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .trust-badge-item strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  .trust-badge-item span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .expect-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .type-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .form-row-book {
+      grid-template-columns: 1fr;
+    }
+
+    .trust-bottom-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-form-container {
+      padding: var(--space-lg);
+    }
+
+    .progress-step span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .type-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Multi-step form logic
+  const form = document.getElementById('bookingForm') as HTMLFormElement;
+  const steps = document.querySelectorAll('.form-step');
+  const progressSteps = document.querySelectorAll('.progress-step');
+  const progressFills = document.querySelectorAll('.progress-fill');
+  const prevBtn = document.getElementById('prevStep') as HTMLButtonElement;
+  const nextBtn = document.getElementById('nextStep') as HTMLButtonElement;
+  const submitBtn = document.getElementById('submitBooking') as HTMLButtonElement;
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  function updateStep(step: number) {
+    // Hide all steps
+    steps.forEach(s => s.classList.remove('active'));
+    progressSteps.forEach(s => { s.classList.remove('active'); s.classList.remove('completed'); });
+
+    // Show current step
+    const current = document.querySelector(`.form-step[data-step="${step}"]`);
+    if (current) current.classList.add('active');
+
+    // Update progress
+    progressSteps.forEach((s, i) => {
+      if (i + 1 < step) s.classList.add('completed');
+      if (i + 1 === step) s.classList.add('active');
+    });
+
+    // Update progress fills
+    progressFills.forEach((fill, i) => {
+      const el = fill as HTMLElement;
+      el.style.width = (i + 1 < step) ? '100%' : '0%';
+    });
+
+    // Show/hide buttons
+    prevBtn.style.display = step > 1 ? 'inline-flex' : 'none';
+    nextBtn.style.display = step < totalSteps ? 'inline-flex' : 'none';
+    submitBtn.style.display = step === totalSteps ? 'inline-flex' : 'none';
+
+    // If step 4, update summary
+    if (step === 4) updateSummary();
+
+    currentStep = step;
+  }
+
+  function updateSummary() {
+    const typeRadio = document.querySelector('input[name="projectType"]:checked') as HTMLInputElement;
+    const suburb = (document.getElementById('suburb') as HTMLInputElement).value;
+    const timeline = (document.getElementById('timeline') as HTMLSelectElement);
+    const budget = (document.getElementById('book-budget') as HTMLSelectElement);
+    const name = (document.getElementById('book-name') as HTMLInputElement).value;
+    const email = (document.getElementById('book-email') as HTMLInputElement).value;
+    const phone = (document.getElementById('book-phone') as HTMLInputElement).value;
+
+    (document.getElementById('sumType') as HTMLElement).textContent = typeRadio ? typeRadio.value.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase()) : '-';
+    (document.getElementById('sumLocation') as HTMLElement).textContent = suburb || '-';
+    (document.getElementById('sumTimeline') as HTMLElement).textContent = timeline.selectedOptions[0]?.text || '-';
+    (document.getElementById('sumBudget') as HTMLElement).textContent = budget.selectedOptions[0]?.text || '-';
+    (document.getElementById('sumName') as HTMLElement).textContent = name || '-';
+    (document.getElementById('sumEmail') as HTMLElement).textContent = email || '-';
+    (document.getElementById('sumPhone') as HTMLElement).textContent = phone || '-';
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < totalSteps) updateStep(currentStep + 1);
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 1) updateStep(currentStep - 1);
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitBtn) {
+        submitBtn.textContent = 'Booking Confirmed!';
+        submitBtn.style.background = 'var(--accent-green)';
+        setTimeout(() => {
+          submitBtn.textContent = 'Book My Free Consultation';
+          submitBtn.style.background = '';
+          form.reset();
+          updateStep(1);
+        }, 3000);
+      }
+    });
+  }
+</script>

@@ -1,0 +1,190 @@
+---
+interface Props {
+  before: string;
+  after: string;
+  label?: string;
+}
+
+const { before, after, label = '' } = Astro.props;
+const uniqueId = `ba-${Math.random().toString(36).substring(2, 9)}`;
+---
+
+<div class="ba-container" id={uniqueId}>
+  <div class="ba-wrapper">
+    <div class="ba-image ba-after">
+      <img src={after} alt="After renovation" loading="lazy" />
+      <span class="ba-label ba-label-after">After</span>
+    </div>
+    <div class="ba-image ba-before">
+      <img src={before} alt="Before renovation" loading="lazy" />
+      <span class="ba-label ba-label-before">Before</span>
+    </div>
+    <div class="ba-handle">
+      <div class="ba-handle-line"></div>
+      <div class="ba-handle-circle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8,4 4,12 8,20"></polyline>
+          <polyline points="16,4 20,12 16,20"></polyline>
+        </svg>
+      </div>
+      <div class="ba-handle-line"></div>
+    </div>
+  </div>
+  {label && <p class="ba-caption">{label}</p>}
+</div>
+
+<style>
+  .ba-container {
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .ba-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    cursor: ew-resize;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (min-width: 768px) {
+    .ba-wrapper {
+      aspect-ratio: 4/3;
+      min-height: 500px;
+    }
+  }
+
+  .ba-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ba-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ba-before {
+    z-index: 2;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .ba-after {
+    z-index: 1;
+  }
+
+  .ba-label {
+    position: absolute;
+    bottom: 1rem;
+    padding: 0.35rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+  }
+
+  .ba-label-before {
+    left: 1rem;
+  }
+
+  .ba-label-after {
+    right: 1rem;
+  }
+
+  .ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .ba-handle-line {
+    flex: 1;
+    width: 3px;
+    background: var(--accent-terracotta);
+    box-shadow: 0 0 8px rgba(196,93,62,0.4);
+  }
+
+  .ba-handle-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 2px 12px rgba(196,93,62,0.4);
+    flex-shrink: 0;
+  }
+
+  .ba-caption {
+    text-align: center;
+    margin-top: var(--space-sm);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+</style>
+
+<script define:vars={{ uniqueId }}>
+  function initSlider() {
+    const container = document.getElementById(uniqueId);
+    if (!container) return;
+    const wrapper = container.querySelector('.ba-wrapper');
+    const beforeEl = container.querySelector('.ba-before');
+    const handle = container.querySelector('.ba-handle');
+    let isDragging = false;
+
+    function updatePosition(x) {
+      const rect = wrapper.getBoundingClientRect();
+      let pos = (x - rect.left) / rect.width;
+      pos = Math.max(0.02, Math.min(0.98, pos));
+      const pct = pos * 100;
+      beforeEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      handle.style.left = pct + '%';
+    }
+
+    wrapper.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      updatePosition(e.clientX);
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (isDragging) updatePosition(e.clientX);
+    });
+    document.addEventListener('mouseup', () => { isDragging = false; });
+
+    wrapper.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      updatePosition(e.touches[0].clientX);
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (isDragging) updatePosition(e.touches[0].clientX);
+    }, { passive: true });
+    document.addEventListener('touchend', () => { isDragging = false; });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlider);
+  } else {
+    initSlider();
+  }
+</script>

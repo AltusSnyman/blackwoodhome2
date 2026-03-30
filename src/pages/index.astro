@@ -1,0 +1,942 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WaveDivider from '../components/WaveDivider.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import '../styles/global.css';
+---
+
+<Layout title="Home">
+  <Navbar />
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/backdrop image.jpg" alt="Beautiful Blackwood home" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <span class="section-label reveal">Auckland's Trusted Builder</span>
+      <h1 class="reveal reveal-delay-1">
+        Building homes<br/>with <em class="text-gradient text-italic">heart</em> and craft
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        Owner-operated since 2015. Every project personally overseen, every detail considered.
+        From new builds to renovations, we craft spaces that feel like home.
+      </p>
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="/book" class="btn btn-primary btn-lg btn-arrow">Book Free Consultation</a>
+        <a href="/services" class="btn btn-ghost btn-lg">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+    <!-- Organic blob shape -->
+    <svg class="hero-blob" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <path d="M300,520 C420,520 520,420 520,300 C520,180 420,80 300,80 C180,80 80,180 80,300 C80,420 180,520 300,520 Z" fill="rgba(61,90,69,0.05)"/>
+    </svg>
+  </section>
+
+  <!-- ==================== TRUST BAR ==================== -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item reveal">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>LBP Licensed</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item reveal reveal-delay-1">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+          <span>10+ Years Experience</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item reveal reveal-delay-2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>50+ Homes Built</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item reveal reveal-delay-3">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg>
+          <span>100% Owner-Operated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section class="section services-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">What We Do</span>
+        <h2 class="reveal">Crafted services for <em class="text-italic text-gradient">every</em> project</h2>
+        <p class="reveal">From the ground up or breathing new life into existing spaces, we bring expertise and care to every build.</p>
+      </div>
+
+      <div class="services-grid">
+        <a href="/services" class="service-card reveal">
+          <div class="service-img">
+            <img src="/images/House.jpg" alt="New home build" loading="lazy" />
+          </div>
+          <div class="service-content">
+            <h3>New Builds</h3>
+            <p>Custom homes designed and built from the ground up. Your vision, our craftsmanship.</p>
+            <span class="link-underline">Learn More &rarr;</span>
+          </div>
+        </a>
+
+        <a href="/services" class="service-card reveal reveal-delay-1">
+          <div class="service-img">
+            <img src="/images/build1.jpg" alt="Home renovation" loading="lazy" />
+          </div>
+          <div class="service-content">
+            <h3>Renovations</h3>
+            <p>Transform your existing space with thoughtful renovations that add value and comfort.</p>
+            <span class="link-underline">Learn More &rarr;</span>
+          </div>
+        </a>
+
+        <a href="/services" class="service-card reveal reveal-delay-2">
+          <div class="service-img">
+            <img src="/images/deck.jpg" alt="Timber deck" loading="lazy" />
+          </div>
+          <div class="service-content">
+            <h3>Decks &amp; Outdoor</h3>
+            <p>Beautiful outdoor living spaces that extend your home into the natural landscape.</p>
+            <span class="link-underline">Learn More &rarr;</span>
+          </div>
+        </a>
+
+        <a href="/services" class="service-card reveal reveal-delay-1">
+          <div class="service-img">
+            <img src="/images/build2.jpg" alt="Scaffolding services" loading="lazy" />
+          </div>
+          <div class="service-content">
+            <h3>Scaffolding</h3>
+            <p>Professional scaffolding hire and erection for safe, efficient construction work.</p>
+            <span class="link-underline">Learn More &rarr;</span>
+          </div>
+        </a>
+
+        <a href="/services" class="service-card reveal reveal-delay-2">
+          <div class="service-img">
+            <img src="/images/outdoor rural.jpg" alt="Excavation work" loading="lazy" />
+          </div>
+          <div class="service-content">
+            <h3>Excavation</h3>
+            <p>Site preparation and earthworks to ensure a solid foundation for your project.</p>
+            <span class="link-underline">Learn More &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider color="#2d3b2d" />
+
+  <!-- ==================== FEATURED PROJECTS ==================== -->
+  <section class="section section-dark projects-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">Our Portfolio</span>
+        <h2 class="reveal">Projects we're <em class="text-italic" style="color:var(--accent-coral)">proud</em> of</h2>
+        <p class="reveal">A selection of recent builds showcasing our range and quality.</p>
+      </div>
+
+      <div class="projects-masonry">
+        <div class="project-item project-tall reveal">
+          <img src="/images/House.jpg" alt="Modern new build" loading="lazy" />
+          <div class="project-overlay">
+            <span>Modern Family Home</span>
+            <small>New Build &mdash; Auckland</small>
+          </div>
+        </div>
+        <div class="project-item reveal reveal-delay-1">
+          <img src="/images/cabin.jpg" alt="Cabin project" loading="lazy" />
+          <div class="project-overlay">
+            <span>Rural Cabin Retreat</span>
+            <small>New Build &mdash; Waikato</small>
+          </div>
+        </div>
+        <div class="project-item reveal reveal-delay-2">
+          <img src="/images/deck.jpg" alt="Deck project" loading="lazy" />
+          <div class="project-overlay">
+            <span>Timber Deck Extension</span>
+            <small>Outdoor &mdash; North Shore</small>
+          </div>
+        </div>
+        <div class="project-item reveal reveal-delay-1">
+          <img src="/images/tiny home.jpg" alt="Tiny home" loading="lazy" />
+          <div class="project-overlay">
+            <span>Compact Tiny Home</span>
+            <small>New Build &mdash; Auckland</small>
+          </div>
+        </div>
+        <div class="project-item project-tall reveal reveal-delay-2">
+          <img src="/images/build1.jpg" alt="Renovation project" loading="lazy" />
+          <div class="project-overlay">
+            <span>Full Home Renovation</span>
+            <small>Renovation &mdash; Grey Lynn</small>
+          </div>
+        </div>
+        <div class="project-item reveal reveal-delay-3">
+          <img src="/images/outdoor rural.jpg" alt="Rural outdoor project" loading="lazy" />
+          <div class="project-overlay">
+            <span>Rural Outdoor Living</span>
+            <small>Outdoor &mdash; Kumeu</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider color="#f6f1eb" />
+
+  <!-- ==================== BEFORE & AFTER ==================== -->
+  <section class="section ba-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">Transformations</span>
+        <h2 class="reveal">See the <em class="text-italic text-gradient">difference</em></h2>
+        <p class="reveal">Drag the slider to reveal the incredible transformations we deliver.</p>
+      </div>
+
+      <div class="ba-grid">
+        <div class="reveal">
+          <BeforeAfter before="/images/before image 1.jpg" after="/images/after image 2.jpg" label="Kitchen Renovation" />
+        </div>
+        <div class="reveal reveal-delay-1">
+          <BeforeAfter before="/images/before 2.jpg" after="/images/after 2.jpg" label="Bathroom Remodel" />
+        </div>
+        <div class="reveal reveal-delay-2">
+          <BeforeAfter before="/images/before 3.jpg" after="/images/after 3.jpg" label="Living Space Update" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider color="#2d3b2d" />
+
+  <!-- ==================== PROCESS ==================== -->
+  <section class="section section-dark process-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">How We Work</span>
+        <h2 class="reveal">From dream to <em class="text-italic" style="color:var(--accent-coral)">doorstep</em></h2>
+        <p class="reveal">Our proven five-step process ensures your project runs smoothly from start to finish.</p>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-line"></div>
+
+        <div class="process-step reveal">
+          <div class="process-dot">1</div>
+          <div class="process-card">
+            <h4>Consultation</h4>
+            <p>We meet on-site to discuss your vision, assess the property, and understand your goals and budget.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-1">
+          <div class="process-dot">2</div>
+          <div class="process-card">
+            <h4>Design &amp; Planning</h4>
+            <p>Working with trusted architects and designers, we develop detailed plans that bring your ideas to life.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-2">
+          <div class="process-dot">3</div>
+          <div class="process-card">
+            <h4>Council Consent</h4>
+            <p>We handle the consent process, navigating council requirements so you don't have to.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-3">
+          <div class="process-dot">4</div>
+          <div class="process-card">
+            <h4>Build Phase</h4>
+            <p>Construction begins with regular updates, transparent communication, and meticulous attention to detail.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-4">
+          <div class="process-dot">5</div>
+          <div class="process-card">
+            <h4>Handover</h4>
+            <p>A thorough walkthrough, all documentation handed over, and your new space ready to enjoy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveDivider color="#f6f1eb" />
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">Client Stories</span>
+        <h2 class="reveal">Words from our <em class="text-italic text-gradient">homeowners</em></h2>
+      </div>
+
+      <div class="testimonial-carousel" id="testimonialCarousel">
+        <div class="testimonial-track">
+          <div class="testimonial-slide active">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">&ldquo;</div>
+              <blockquote>Blackwood Homes made the entire process feel effortless. From our first meeting, it was clear they genuinely cared about getting every detail right. Our new home is beyond what we imagined.</blockquote>
+              <div class="testimonial-author">
+                <strong>Sarah &amp; Mark T.</strong>
+                <span>New Build &mdash; Hobsonville</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">&ldquo;</div>
+              <blockquote>The renovation of our 1960s bungalow was handled with incredible care. They respected the character of our home while bringing it into the modern era. Outstanding work.</blockquote>
+              <div class="testimonial-author">
+                <strong>James W.</strong>
+                <span>Renovation &mdash; Mt Eden</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-quote">&ldquo;</div>
+              <blockquote>Having the owner personally on-site every day gave us incredible peace of mind. Communication was constant, quality was top-notch, and they finished on schedule. Highly recommend.</blockquote>
+              <div class="testimonial-author">
+                <strong>Lisa &amp; David M.</strong>
+                <span>New Build &mdash; Kumeu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-nav">
+          <button class="testimonial-btn" id="prevBtn" aria-label="Previous testimonial">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="testimonial-dots">
+            <button class="dot active" data-index="0"></button>
+            <button class="dot" data-index="1"></button>
+            <button class="dot" data-index="2"></button>
+          </div>
+          <button class="testimonial-btn" id="nextBtn" aria-label="Next testimonial">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OWNER SECTION ==================== -->
+  <section class="section section-dark owner-section">
+    <div class="container">
+      <div class="owner-grid">
+        <div class="owner-image reveal">
+          <img src="/images/build2.jpg" alt="Blackwood Homes craftsmanship" loading="lazy" />
+        </div>
+        <div class="owner-content reveal reveal-delay-1">
+          <span class="section-label">Owner-Operated</span>
+          <h2>Built with pride,<br/>delivered with <em class="text-italic" style="color:var(--accent-coral)">integrity</em></h2>
+          <p>At Blackwood Homes, you work directly with the owner on every project. No middlemen, no project managers you've never met. Just direct communication, genuine accountability, and a personal commitment to getting it right.</p>
+          <p>Since 2015, we've been building homes across Auckland with the same philosophy: treat every project as if it were our own home.</p>
+          <a href="/about" class="btn btn-ghost-light btn-arrow" style="margin-top:1.5rem;">Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA BAND ==================== -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2>Ready to start your <em class="text-italic">project</em>?</h2>
+        <p>Book a free, no-obligation consultation and let's talk about your vision.</p>
+        <a href="/book" class="btn btn-primary btn-lg btn-arrow">Book Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(246,241,235,0.94) 0%, rgba(246,241,235,0.75) 50%, rgba(246,241,235,0.35) 100%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding-top: var(--nav-height);
+  }
+
+  .hero-content h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    color: var(--text-muted);
+    margin-bottom: var(--space-lg);
+    max-width: 540px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: scrollBounce 2s infinite;
+  }
+
+  .hero-scroll-indicator span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--accent-terracotta), transparent);
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .hero-blob {
+    position: absolute;
+    right: -100px;
+    top: 10%;
+    width: 500px;
+    height: 500px;
+    z-index: 1;
+    animation: blobFloat 20s infinite ease-in-out;
+  }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0,0) rotate(0); }
+    33% { transform: translate(20px, -30px) rotate(5deg); }
+    66% { transform: translate(-10px, 20px) rotate(-3deg); }
+  }
+
+  /* ===== TRUST BAR ===== */
+  .trust-bar {
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid rgba(61,90,69,0.1);
+  }
+
+  .trust-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .trust-item span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .trust-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(61,90,69,0.2);
+  }
+
+  /* ===== SERVICES GRID ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .service-card {
+    display: block;
+    background: var(--white);
+    border-radius: 2rem 0.5rem 2rem 0.5rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 4px 24px rgba(45,59,45,0.06);
+    text-decoration: none;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(45,59,45,0.12);
+    border-radius: 0.5rem 2rem 0.5rem 2rem;
+  }
+
+  .service-img {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-card:hover .service-img img {
+    transform: scale(1.08);
+  }
+
+  .service-content {
+    padding: var(--space-md);
+  }
+
+  .service-content h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+
+  .service-content p {
+    font-size: 0.9rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ===== PROJECTS MASONRY ===== */
+  .projects-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 220px;
+    gap: var(--space-sm);
+  }
+
+  .project-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-item:hover img {
+    transform: scale(1.08);
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-md);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .project-item:hover .project-overlay {
+    opacity: 1;
+  }
+
+  .project-overlay span {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--text-light);
+  }
+
+  .project-overlay small {
+    font-size: 0.8rem;
+    color: var(--accent-coral);
+    margin-top: 0.2rem;
+  }
+
+  .project-tall {
+    grid-row: span 2;
+  }
+
+  /* ===== BEFORE/AFTER ===== */
+  .ba-grid {
+    display: grid;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    justify-items: center;
+  }
+
+  /* ===== PROCESS TIMELINE ===== */
+  .process-timeline {
+    position: relative;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .process-line {
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-coral), var(--accent-green));
+    opacity: 0.3;
+  }
+
+  .process-step {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    align-items: flex-start;
+  }
+
+  .process-dot {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-cta);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(196,93,62,0.3);
+  }
+
+  .process-card {
+    padding: var(--space-md);
+    flex: 1;
+    background: rgba(246,241,235,0.08);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(246,241,235,0.12);
+    border-radius: var(--radius-lg);
+  }
+
+  .process-card h4 {
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .process-card p {
+    font-size: 0.9rem;
+    color: rgba(246,241,235,0.65);
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-carousel {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .testimonial-track {
+    position: relative;
+    min-height: 280px;
+  }
+
+  .testimonial-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+
+  .testimonial-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+    position: relative;
+  }
+
+  .testimonial-card {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .testimonial-quote {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    line-height: 0.6;
+    color: var(--accent-terracotta);
+    opacity: 0.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .testimonial-card blockquote {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: var(--space-md);
+  }
+
+  .testimonial-author strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--text-dark);
+  }
+
+  .testimonial-author span {
+    font-size: 0.85rem;
+    color: var(--accent-terracotta);
+  }
+
+  .testimonial-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  .testimonial-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(61,90,69,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-green);
+    transition: all 0.3s ease;
+  }
+
+  .testimonial-btn:hover {
+    background: var(--accent-green);
+    color: white;
+    border-color: var(--accent-green);
+  }
+
+  .testimonial-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(61,90,69,0.2);
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .dot.active {
+    background: var(--accent-terracotta);
+    transform: scale(1.3);
+  }
+
+  /* ===== OWNER SECTION ===== */
+  .owner-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .owner-image {
+    position: relative;
+  }
+
+  .owner-image img {
+    border-radius: var(--radius-xl);
+    transform: rotate(-3deg);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .owner-image:hover img {
+    transform: rotate(0);
+  }
+
+  .owner-content h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .owner-content p {
+    color: rgba(246,241,235,0.7);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ===== CTA BAND ===== */
+  .cta-band {
+    background: var(--bg-cream);
+    padding: var(--space-3xl) 0;
+  }
+
+  .cta-inner {
+    text-align: center;
+    padding: var(--space-2xl);
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cta-inner h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .cta-inner p {
+    margin: 0 auto var(--space-lg);
+    color: var(--text-muted);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero-content {
+      padding-top: calc(var(--nav-height) + 2rem);
+    }
+
+    .hero-blob {
+      display: none;
+    }
+
+    .hero-scroll-indicator {
+      display: none;
+    }
+
+    .trust-divider {
+      display: none;
+    }
+
+    .trust-items {
+      gap: var(--space-sm);
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-masonry {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 180px;
+    }
+
+    .project-tall {
+      grid-row: span 1;
+    }
+
+    .ba-grid {
+    display: grid;
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .owner-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .owner-image img {
+      transform: rotate(0);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .projects-masonry {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 200px;
+    }
+
+    .process-step {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .process-line {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Testimonial carousel
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+
+  function goTo(index: number) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goTo(parseInt((dot as HTMLElement).dataset.index || '0')));
+    });
+
+    setInterval(() => goTo(current + 1), 6000);
+  }
+</script>
